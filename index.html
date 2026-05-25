@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Farewell</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -27,7 +26,7 @@ body{
     color:white;
 }
 
-/* LOADING SCREEN */
+/* LOADING */
 
 #loading{
     position:fixed;
@@ -43,40 +42,25 @@ body{
     animation-delay:3s;
 }
 
-.loader-circle{
-    width:120px;
-    height:120px;
+.loader{
+    width:110px;
+    height:110px;
     border:8px solid rgba(255,255,255,0.3);
     border-top:8px solid white;
     border-radius:50%;
     animation:spin 1s linear infinite;
-    margin-bottom:30px;
-}
-
-#loading h1{
-    font-size:60px;
-    font-weight:700;
-}
-
-#loading p{
-    margin-top:15px;
-    font-size:22px;
+    margin-bottom:20px;
 }
 
 @keyframes spin{
-    100%{
-        transform:rotate(360deg);
-    }
+    100%{transform:rotate(360deg);}
 }
 
 @keyframes fadeOut{
-    to{
-        opacity:0;
-        visibility:hidden;
-    }
+    to{opacity:0;visibility:hidden;}
 }
 
-/* BACKGROUND BLOBS */
+/* BACKGROUND */
 
 .blob{
     position:fixed;
@@ -84,7 +68,6 @@ body{
     filter:blur(90px);
     opacity:0.4;
     z-index:-1;
-    animation:move 8s infinite alternate;
 }
 
 .blob1{
@@ -98,45 +81,29 @@ body{
 .blob2{
     width:350px;
     height:350px;
-    background:#73d8ff;
-    bottom:-100px;
-    right:-100px;
+    background:#6fd3ff;
+    bottom:-120px;
+    right:-120px;
 }
 
-@keyframes move{
-    from{
-        transform:translateY(0px);
-    }
-    to{
-        transform:translateY(50px);
-    }
-}
-
-/* NAVBAR */
+/* NAV */
 
 nav{
     position:fixed;
-    width:100%;
     top:0;
-    left:0;
-    padding:20px;
+    width:100%;
     display:flex;
     justify-content:center;
     gap:40px;
+    padding:20px;
     backdrop-filter:blur(12px);
     background:rgba(255,255,255,0.1);
     z-index:1000;
 }
 
 nav a{
-    text-decoration:none;
     color:white;
-    font-size:18px;
-    transition:0.3s;
-}
-
-nav a:hover{
-    transform:scale(1.1);
+    text-decoration:none;
 }
 
 /* HERO */
@@ -151,44 +118,35 @@ nav a:hover{
 }
 
 .hero-box{
-    max-width:950px;
+    max-width:900px;
     padding:60px;
-    border-radius:35px;
+    border-radius:30px;
     background:rgba(255,255,255,0.15);
     backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,0.2);
-    box-shadow:0 10px 40px rgba(0,0,0,0.1);
 }
 
 .hero h1{
-    font-size:85px;
-    margin-bottom:25px;
-    line-height:1.1;
+    font-size:80px;
+    margin-bottom:20px;
 }
 
 .hero p{
-    font-size:24px;
-    line-height:1.8;
+    font-size:22px;
+    line-height:1.7;
 }
 
 .btn{
-    margin-top:35px;
-    padding:18px 42px;
+    margin-top:25px;
+    padding:15px 35px;
     border:none;
-    border-radius:18px;
+    border-radius:15px;
     background:white;
     color:#4bbcff;
-    font-size:20px;
-    font-weight:600;
+    font-size:18px;
     cursor:pointer;
-    transition:0.3s;
 }
 
-.btn:hover{
-    transform:translateY(-5px) scale(1.05);
-}
-
-/* SECTION */
+/* SECTIONS */
 
 .section{
     padding:120px 20px;
@@ -196,8 +154,8 @@ nav a:hover{
 }
 
 .section h2{
-    font-size:60px;
-    margin-bottom:50px;
+    font-size:55px;
+    margin-bottom:40px;
 }
 
 /* CARDS */
@@ -206,96 +164,43 @@ nav a:hover{
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
-    gap:30px;
+    gap:25px;
 }
 
 .card{
-    width:320px;
-    padding:30px;
-    border-radius:30px;
+    width:300px;
+    padding:25px;
+    border-radius:25px;
     background:rgba(255,255,255,0.15);
     backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,0.2);
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-10px);
 }
 
 .card h3{
-    font-size:30px;
-    margin-bottom:18px;
-}
-
-.card p{
-    font-size:18px;
-    line-height:1.6;
+    margin-bottom:15px;
 }
 
 /* GOODBYE */
 
 .goodbye-box{
-    max-width:900px;
+    max-width:800px;
     margin:auto;
-    padding:60px;
-    border-radius:35px;
+    padding:50px;
+    border-radius:30px;
     background:rgba(255,255,255,0.15);
-    backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,0.2);
-}
-
-.goodbye-box p{
-    font-size:24px;
-    line-height:1.8;
-}
-
-/* FOOTER */
-
-footer{
-    padding:40px;
-    text-align:center;
-    font-size:18px;
-    opacity:0.9;
 }
 
 /* CONFETTI */
 
 .confetti{
     position:fixed;
-    width:12px;
-    height:12px;
-    top:-20px;
+    width:10px;
+    height:10px;
+    top:-10px;
     animation:fall linear forwards;
 }
 
 @keyframes fall{
-    to{
-        transform:translateY(110vh) rotate(720deg);
-    }
-}
-
-/* MOBILE */
-
-@media(max-width:700px){
-
-.hero h1{
-    font-size:55px;
-}
-
-.hero p{
-    font-size:18px;
-}
-
-.hero-box{
-    padding:35px;
-}
-
-.section h2{
-    font-size:42px;
-}
-
+    to{transform:translateY(110vh) rotate(720deg);}
 }
 
 </style>
@@ -303,32 +208,24 @@ footer{
 
 <body>
 
-<!-- BACKGROUND -->
+<!-- LOADING -->
+<div id="loading">
+    <div class="loader"></div>
+    <h1>Farewell</h1>
+    <p>Powered by Ishan Studios</p>
+</div>
 
+<!-- BACKGROUND -->
 <div class="blob blob1"></div>
 <div class="blob blob2"></div>
 
-<!-- LOADING SCREEN -->
-
-<div id="loading">
-
-    <div class="loader-circle"></div>
-
-    <h1>Farewell</h1>
-
-    <p>Powered by Ishan Studios</p>
-
-</div>
-
-<!-- NAVBAR -->
-
+<!-- NAV -->
 <nav>
     <a href="#messages">Messages</a>
     <a href="#goodbye">Goodbye</a>
 </nav>
 
 <!-- HERO -->
-
 <section class="hero">
 
     <div class="hero-box">
@@ -337,16 +234,12 @@ footer{
 
         <p>
             Thank you for teaching us for the last 5 weeks.
-            You made classes fun, exciting, and enjoyable.
-            We will miss your kindness, lessons,
-            and all the amazing moments in class.
+            You made learning fun, and we will always remember you.
         </p>
 
         <button class="btn"
         onclick="document.getElementById('messages').scrollIntoView()">
-
             Open Farewell
-
         </button>
 
     </div>
@@ -354,7 +247,6 @@ footer{
 </section>
 
 <!-- MESSAGES -->
-
 <section class="section" id="messages">
 
     <h2>Student Messages</h2>
@@ -362,37 +254,26 @@ footer{
     <div class="cards">
 
         <div class="card">
-
             <h3>Ishan</h3>
-
-            <p>
-                Thank you Miss Wents for helping us
-                and making learning fun every day.
-                We will miss you a lot.
-            </p>
-
+            <p>Thank you for making class fun every day.</p>
         </div>
 
         <div class="card">
-
             <h3>Javi</h3>
-
-            <p>
-                Your classes were always exciting
-                and enjoyable. Thank you for everything.
-            </p>
-
+            <p>You made learning exciting and enjoyable.</p>
         </div>
 
         <div class="card">
-
             <h3>Chloe</h3>
+            <p>Thank you for always being kind.</p>
+        </div>
 
+        <div class="card">
+            <h3>Jodehci</h3>
             <p>
-                Thank you for being kind,
-                funny, and always helping everyone.
+                I hope you have fun teaching and live a beautiful life just as much as your teaching.
+                Again, thanks a lot. I appreciate your hard working efforts and dedication.
             </p>
-
         </div>
 
     </div>
@@ -400,7 +281,6 @@ footer{
 </section>
 
 <!-- GOODBYE -->
-
 <section class="section" id="goodbye">
 
     <h2>Goodbye Miss Wents</h2>
@@ -409,62 +289,43 @@ footer{
 
         <p>
             Thank you for an amazing 5 weeks.
-            We hope you become an amazing teacher
-            in the future. We will always remember
-            your lessons, kindness, and all the fun
-            moments in class.
+            We will always remember your kindness,
+            lessons, and everything you taught us.
         </p>
 
         <button class="btn" onclick="celebrate()">
-
-            Celebrate
-
+            Celebrate 🎉
         </button>
 
-        <h1 id="celebrateText"
-        style="margin-top:35px;"></h1>
+        <h1 id="text" style="margin-top:30px;"></h1>
 
     </div>
 
 </section>
 
 <!-- FOOTER -->
-
-<footer>
-
-    Made with appreciation by your students
-
+<footer style="padding:40px;text-align:center;">
+    Made with appreciation by your students ❤️
 </footer>
 
 <script>
 
 function celebrate(){
 
-    document.getElementById("celebrateText").innerHTML =
+    document.getElementById("text").innerHTML =
     "🎉 THANK YOU MISS WENTS 🎉";
 
-    for(let i = 0; i < 150; i++){
+    for(let i=0;i<120;i++){
 
-        let confetti = document.createElement("div");
+        let c=document.createElement("div");
+        c.classList.add("confetti");
+        c.style.left=Math.random()*100+"vw";
+        c.style.background="hsl("+Math.random()*360+",100%,50%)";
+        c.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(c);
 
-        confetti.classList.add("confetti");
-
-        confetti.style.left = Math.random()*100 + "vw";
-
-        confetti.style.background =
-        "hsl(" + Math.random()*360 + ",100%,50%)";
-
-        confetti.style.animationDuration =
-        (Math.random()*3+2) + "s";
-
-        document.body.appendChild(confetti);
-
-        setTimeout(()=>{
-            confetti.remove();
-        },5000);
-
+        setTimeout(()=>c.remove(),5000);
     }
-
 }
 
 </script>
