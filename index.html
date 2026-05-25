@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Farewell</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#8ed6ff,#c9f1ff,#9ddfff);
+    overflow-x:hidden;
+    color:white;
+}
+
+/* LOADING SCREEN */
+
+#loading{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:linear-gradient(135deg,#4bbcff,#83dbff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:99999;
+    animation:fadeOut 2s forwards;
+    animation-delay:3s;
+}
+
+.loader-circle{
+    width:120px;
+    height:120px;
+    border:8px solid rgba(255,255,255,0.3);
+    border-top:8px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:30px;
+}
+
+#loading h1{
+    font-size:60px;
+    font-weight:700;
+}
+
+#loading p{
+    margin-top:15px;
+    font-size:22px;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* BACKGROUND BLOBS */
+
+.blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.4;
+    z-index:-1;
+    animation:move 8s infinite alternate;
+}
+
+.blob1{
+    width:300px;
+    height:300px;
+    background:white;
+    top:-100px;
+    left:-100px;
+}
+
+.blob2{
+    width:350px;
+    height:350px;
+    background:#73d8ff;
+    bottom:-100px;
+    right:-100px;
+}
+
+@keyframes move{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(50px);
+    }
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.1);
+    z-index:1000;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    transform:scale(1.1);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-box{
+    max-width:950px;
+    padding:60px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 10px 40px rgba(0,0,0,0.1);
+}
+
+.hero h1{
+    font-size:85px;
+    margin-bottom:25px;
+    line-height:1.1;
+}
+
+.hero p{
+    font-size:24px;
+    line-height:1.8;
+}
+
+.btn{
+    margin-top:35px;
+    padding:18px 42px;
+    border:none;
+    border-radius:18px;
+    background:white;
+    color:#4bbcff;
+    font-size:20px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+}
+
+/* SECTION */
+
+.section{
+    padding:120px 20px;
+    text-align:center;
+}
+
+.section h2{
+    font-size:60px;
+    margin-bottom:50px;
+}
+
+/* CARDS */
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.card{
+    width:320px;
+    padding:30px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    font-size:30px;
+    margin-bottom:18px;
+}
+
+.card p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* GOODBYE */
+
+.goodbye-box{
+    max-width:900px;
+    margin:auto;
+    padding:60px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.goodbye-box p{
+    font-size:24px;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px;
+    text-align:center;
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+    width:12px;
+    height:12px;
+    top:-20px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.hero-box{
+    padding:35px;
+}
+
+.section h2{
+    font-size:42px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<!-- LOADING SCREEN -->
+
+<div id="loading">
+
+    <div class="loader-circle"></div>
+
+    <h1>Farewell</h1>
+
+    <p>Powered by Ishan Studios</p>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+    <a href="#messages">Messages</a>
+    <a href="#goodbye">Goodbye</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-box">
+
+        <h1>Thank You<br>Miss Wents</h1>
+
+        <p>
+            Thank you for teaching us for the last 5 weeks.
+            You made classes fun, exciting, and enjoyable.
+            We will miss your kindness, lessons,
+            and all the amazing moments in class.
+        </p>
+
+        <button class="btn"
+        onclick="document.getElementById('messages').scrollIntoView()">
+
+            Open Farewell
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- MESSAGES -->
+
+<section class="section" id="messages">
+
+    <h2>Student Messages</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Ishan</h3>
+
+            <p>
+                Thank you Miss Wents for helping us
+                and making learning fun every day.
+                We will miss you a lot.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Javi</h3>
+
+            <p>
+                Your classes were always exciting
+                and enjoyable. Thank you for everything.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Chloe</h3>
+
+            <p>
+                Thank you for being kind,
+                funny, and always helping everyone.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GOODBYE -->
+
+<section class="section" id="goodbye">
+
+    <h2>Goodbye Miss Wents</h2>
+
+    <div class="goodbye-box">
+
+        <p>
+            Thank you for an amazing 5 weeks.
+            We hope you become an amazing teacher
+            in the future. We will always remember
+            your lessons, kindness, and all the fun
+            moments in class.
+        </p>
+
+        <button class="btn" onclick="celebrate()">
+
+            Celebrate
+
+        </button>
+
+        <h1 id="celebrateText"
+        style="margin-top:35px;"></h1>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    Made with appreciation by your students
+
+</footer>
+
+<script>
+
+function celebrate(){
+
+    document.getElementById("celebrateText").innerHTML =
+    "🎉 THANK YOU MISS WENTS 🎉";
+
+    for(let i = 0; i < 150; i++){
+
+        let confetti = document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random()*100 + "vw";
+
+        confetti.style.background =
+        "hsl(" + Math.random()*360 + ",100%,50%)";
+
+        confetti.style.animationDuration =
+        (Math.random()*3+2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
